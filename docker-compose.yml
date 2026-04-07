@@ -1,0 +1,25 @@
+services:
+  backend:
+    build:
+      context: ./spring-boot-backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://ep-holy-silence-a1pw76pe-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require
+      - SPRING_DATASOURCE_USERNAME=neondb_owner
+      - SPRING_DATASOURCE_PASSWORD=npg_MPY2gqs4bAuR
+      - JWT_SECRET=your_super_secret_jwt_key_here_32_chars
+      - SPRING_MAIL_USERNAME=tirpudeabhishek212@gmail.com
+      - SPRING_MAIL_PASSWORD=YOUR_16_CHAR_APP_PASSWORD
+    restart: always
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: always

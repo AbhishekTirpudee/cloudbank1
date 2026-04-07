@@ -1,0 +1,5 @@
+{
+  "name": "CloudBank",
+  "description": "A secure, scalable online banking system with authentication, account management, and transaction tracking.",
+  "requestFramePermissions": []
+}
