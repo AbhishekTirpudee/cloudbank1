@@ -6,3 +6,11 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Java/Spring Boot
+target/
+*.class
+*.jar
+*.war
+.idea/
+*.iml
